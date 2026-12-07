@@ -23,7 +23,6 @@
 - 🔍 強力なファジー検索（Telescope + ripgrep）
 - 🌳 高度な構文ハイライト（Treesitter）
 - 📝 インテリジェントな補完（nvim-cmp）
-- 🤖 AI補完（GitHub Copilot）
 - 🎨 Git統合（Gitsigns）
 
 ---
@@ -126,7 +125,7 @@ LuaやPythonなどのコードファイルを開くと、LSP関連プラグイ�
 
 設定の回帰テストは、dotfilesのルートから `npm run test:nvim` で実行できます。プラグインの導入や外部接続は行わず、一時環境でバッファ操作と設定のコールバックを検証します。
 
-インストール済みプラグインとの連携（DAPの識別子解決、Copilotの改名時の接続解除）も検証する場合は、以下を実行します。LSPの通信先はテスト内で置き換えます。
+インストール済みプラグインとの連携（DAPの識別子解決）も検証する場合は、以下を実行します。
 
 ```bash
 DOTFILES_NVIM_PLUGINS="$HOME/.local/share/nvim/lazy" npm run test:nvim
@@ -245,18 +244,6 @@ DOTFILES_NVIM_PLUGINS="$HOME/.local/share/nvim/lazy" npm run test:nvim
 | `<leader>du` / `<leader>de` | デバッグ画面 / 式の値 |
 | `<leader>dr` / `<leader>dR` / `<leader>dq` | REPL / 前回を再実行 / 終了 |
 
-### Copilot（AI補完）
-
-| キー | モード | 説明 |
-|------|--------|------|
-| `<C-l>` | インサート | Copilot提案を受け入れ |
-| `<C-;>` | インサート | 単語単位で受け入れ |
-| `<C-y>` | インサート | 行単位で受け入れ |
-| `<M-]>` | インサート | 次の提案 |
-| `<M-[>` | インサート | 前の提案 |
-| `<C-]>` | インサート | 提案を却下 |
-| `<C-CR>` | インサート | 候補一覧パネルを開く |
-
 ### ターミナル
 
 | キー | 説明 |
@@ -348,9 +335,6 @@ DOTFILES_NVIM_PLUGINS="$HOME/.local/share/nvim/lazy" npm run test:nvim
 - **nvim-colorizer.lua** - カラーコード表示
 - **ccc.nvim** - カラーピッカー
 - **im-select.nvim** - 入力ソース切り替え
-
-#### AI補完
-- **copilot.lua** - GitHub Copilot統合（インライン提案・パネル表示）
 
 #### Git統合
 - **gitsigns.nvim** - Git変更可視化・操作
@@ -581,7 +565,6 @@ return {
   - nvim-cmp補完
   - Gitsigns Git統合
 - **2025**: 機能追加
-  - GitHub Copilot統合（AI補完）
   - Dev Container統合
   - Lazygit統合
 

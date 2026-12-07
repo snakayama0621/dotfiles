@@ -34,7 +34,6 @@ require('lazy').setup({
   { import = 'plugins.yazi' },
   { import = 'plugins.peek' },
   { import = 'plugins.live-server' },
-  { import = 'plugins.copilot' },
   { import = 'plugins.im-select' },
   { import = 'plugins.alpha' },
   { import = 'plugins.colorizer' },

@@ -134,37 +134,6 @@ for _, case in ipairs({
   end)
 end
 
--- setup は外部サーバーを起動するため、設定の受け渡しだけを受け取り、判定関数を実行する。
-local copilot_options
-package.loaded.copilot = { setup = function(opts) copilot_options = opts end }
-dofile(root .. '/lua/plugins/copilot.lua').config()
-package.loaded.copilot = nil
-
-for _, case in ipairs({
-  { path = '/project/.env', expected = false },
-  { path = '/project/.env.local', expected = false },
-  { path = '/project/.zshrc', expected = false },
-  { path = '/project/.settings.lua', expected = false },
-  { path = '/project/main.lua', expected = true },
-  { path = '/project/config.test.lua', expected = true },
-  { path = '', expected = true },
-  { path = '/project/main.lua', listed = false, expected = false, name = '非一覧バッファ' },
-  { path = '/project/output', bt = 'nofile', expected = false, name = '特殊バッファ' },
-}) do
-  test('Copilot 接続判定: ' .. (case.name or (case.path ~= '' and case.path or '無名バッファ')), function()
-    vim.cmd('enew!')
-    vim.bo.buflisted = case.listed ~= false
-    vim.bo.buftype = case.bt or ''
-    -- 未指定なら通常バッファへの接続が許可される Copilot の既定動作。
-    local allowed = vim.bo.buflisted and vim.bo.buftype == ''
-    if copilot_options.should_attach then
-      allowed = copilot_options.should_attach(vim.api.nvim_get_current_buf(), case.path)
-    end
-    equal(allowed, case.expected)
-  end)
-end
-vim.cmd('enew!')
-
 -- Mason の setup はインストールとサーバー有効化を伴うため、この外部境界のみ停止する。
 package.loaded.mason = { setup = function() end }
 package.loaded['mason-lspconfig'] = { setup = function() end }
