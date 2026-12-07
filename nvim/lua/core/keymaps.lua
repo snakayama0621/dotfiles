@@ -129,9 +129,9 @@ vim.keymap.set('n', '<leader>th', '<cmd>split | terminal<CR>', { desc = 'ター�
 -- 7. タブ操作
 ------------------------------------------------------------------------------
 
-vim.keymap.set('n', '<leader>tn', '<cmd>tabnew<CR>', { desc = '新しいタブ' })
-vim.keymap.set('n', '<leader>tc', '<cmd>tabclose<CR>', { desc = 'タブを閉じる' })
-vim.keymap.set('n', '<leader>to', '<cmd>tabonly<CR>', { desc = '他のタブを閉じる' })
+vim.keymap.set('n', '<leader>Tn', '<cmd>tabnew<CR>', { desc = '新しいタブ' })
+vim.keymap.set('n', '<leader>Tc', '<cmd>tabclose<CR>', { desc = 'タブを閉じる' })
+vim.keymap.set('n', '<leader>To', '<cmd>tabonly<CR>', { desc = '他のタブを閉じる' })
 
 ------------------------------------------------------------------------------
 -- 8. ファイルプレビュー
