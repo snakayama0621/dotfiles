@@ -118,12 +118,8 @@ vim.keymap.set('n', '<leader>gf', '<cmd>Telescope git_files<CR>', { desc = 'Tele
 ------------------------------------------------------------------------------
 
 -- ターミナルモードでのEsc
+-- 起動キーは plugins/devcontainer.lua の toggleterm
 vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'ターミナルモード終了' })
-
--- ターミナル起動
-vim.keymap.set('n', '<leader>tt', '<cmd>terminal<CR>', { desc = 'ターミナル起動' })
-vim.keymap.set('n', '<leader>tv', '<cmd>vsplit | terminal<CR>', { desc = 'ターミナル(垂直分割)' })
-vim.keymap.set('n', '<leader>th', '<cmd>split | terminal<CR>', { desc = 'ターミナル(水平分割)' })
 
 ------------------------------------------------------------------------------
 -- 7. タブ操作

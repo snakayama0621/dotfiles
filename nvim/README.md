@@ -234,10 +234,10 @@ DOTFILES_NVIM_PLUGINS="$HOME/.local/share/nvim/lazy" npm run test:nvim
 
 | キー | 説明 |
 |------|------|
-| `<leader>tt` | ターミナル起動 |
-| `<leader>tv` | ターミナル（垂直分割） |
-| `<leader>th` | ターミナル（水平分割） |
-| `<C-\>` | ターミナル表示/非表示トグル |
+| `<leader>tt` | ターミナルを出す。開いていれば隠す |
+| `<leader>tv` | 縦分割のターミナルを出す。開いていれば隠す |
+| `<leader>th` | 横分割のターミナルを出す。開いていれば隠す |
+| `<C-\>` | 開いているターミナルを隠す。閉じていれば横分割で出す |
 | `<Esc><Esc>` | ターミナルモード終了 |
 
 ### Dev Container操作
