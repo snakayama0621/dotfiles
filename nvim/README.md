@@ -301,6 +301,7 @@ DOTFILES_NVIM_PLUGINS="$HOME/.local/share/nvim/lazy" npm run test:nvim
 - **telescope-fzf-native.nvim** - Telescopeのfzfネイティブソーター
 - **plenary.nvim** - Lua関数ライブラリ（Telescope依存）
 - **alpha-nvim** - スタート画面
+- **which-key.nvim** - スペースキーの次の候補を表示
 - **lualine.nvim** - ステータスライン
 - **nvim-web-devicons** - アイコン表示
 
