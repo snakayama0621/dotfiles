@@ -46,6 +46,7 @@ brew "imagemagick"        # 画像処理
 
 # エディタ
 brew "neovim"             # Vim後継エディタ
+brew "tree-sitter-cli"    # nvim-treesitter(main)のパーサービルドに必要
 
 # Git関連
 brew "gh"                 # GitHub CLI
