@@ -9,6 +9,11 @@ return {
   {
     'akinsho/toggleterm.nvim',
     version = '*',
+    keys = {
+      { '<leader>tt', function() require('toggleterm').toggle(nil, nil, nil, 'horizontal') end, desc = 'ターミナル表示切替' },
+      { '<leader>tv', function() require('toggleterm').toggle(2, nil, nil, 'vertical') end, desc = 'ターミナル(垂直分割)' },
+      { '<leader>th', function() require('toggleterm').toggle(1, nil, nil, 'horizontal') end, desc = 'ターミナル(水平分割)' },
+    },
     opts = {
       size = function(term)
         if term.direction == 'horizontal' then

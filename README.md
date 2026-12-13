@@ -20,6 +20,7 @@
 | `starship.toml` | Starshipプロンプト設定 | `~/.config/starship.toml` | - |
 | `nvim/` | Neovim設定 | `~/.config/nvim` | [README](nvim/README.md) |
 | `wezterm/` | WezTerm設定 | `~/.config/wezterm` | [README](wezterm/README.md) |
+| `ghostty/` | Ghostty設定 | `~/.config/ghostty` | - |
 | `yazi/` | Yaziファイルマネージャー設定 | `~/.config/yazi` | [README](yazi/README.md) |
 | `sheldon/` | Sheldonプラグイン設定 | `~/.config/sheldon` | [README](sheldon/README.md) |
 | `lazygit/` | Lazygit設定 | `~/.config/lazygit` | [README](lazygit/README.md) |

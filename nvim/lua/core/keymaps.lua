@@ -118,20 +118,16 @@ vim.keymap.set('n', '<leader>gf', '<cmd>Telescope git_files<CR>', { desc = 'Tele
 ------------------------------------------------------------------------------
 
 -- ターミナルモードでのEsc
+-- 起動キーは plugins/devcontainer.lua の toggleterm
 vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'ターミナルモード終了' })
-
--- ターミナル起動
-vim.keymap.set('n', '<leader>tt', '<cmd>terminal<CR>', { desc = 'ターミナル起動' })
-vim.keymap.set('n', '<leader>tv', '<cmd>vsplit | terminal<CR>', { desc = 'ターミナル(垂直分割)' })
-vim.keymap.set('n', '<leader>th', '<cmd>split | terminal<CR>', { desc = 'ターミナル(水平分割)' })
 
 ------------------------------------------------------------------------------
 -- 7. タブ操作
 ------------------------------------------------------------------------------
 
-vim.keymap.set('n', '<leader>tn', '<cmd>tabnew<CR>', { desc = '新しいタブ' })
-vim.keymap.set('n', '<leader>tc', '<cmd>tabclose<CR>', { desc = 'タブを閉じる' })
-vim.keymap.set('n', '<leader>to', '<cmd>tabonly<CR>', { desc = '他のタブを閉じる' })
+vim.keymap.set('n', '<leader>Tn', '<cmd>tabnew<CR>', { desc = '新しいタブ' })
+vim.keymap.set('n', '<leader>Tc', '<cmd>tabclose<CR>', { desc = 'タブを閉じる' })
+vim.keymap.set('n', '<leader>To', '<cmd>tabonly<CR>', { desc = '他のタブを閉じる' })
 
 ------------------------------------------------------------------------------
 -- 8. ファイルプレビュー

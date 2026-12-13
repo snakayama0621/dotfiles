@@ -112,27 +112,36 @@ echo ""
 # --- 異常系: 拒否されるコマンド ---
 bold "--- 拒否されるコマンド ---"
 
-assert_denied "rm -rf / は拒否" "rm -rf /"
-assert_denied "rm -rf /* は拒否" "rm -rf /*"
-assert_denied "rm -rf ~ は拒否" "rm -rf ~"
-assert_denied "sudo コマンドは拒否" "sudo apt install vim"
-assert_denied "sudo rm は拒否" "sudo rm -rf /tmp"
-assert_denied "chmod 777 は拒否" "chmod 777 /etc/passwd"
-assert_denied "export AWS_ は拒否" "export AWS_SECRET_ACCESS_KEY=xxx"
-assert_denied "export SECRET は拒否" "export MY_SECRET_KEY=value"
-assert_denied "ssh コマンドは拒否" "ssh user@host"
+assert_denied "terraform destroy は拒否" "terraform destroy -auto-approve"
+assert_denied "docker system prune は拒否" "docker system prune -af"
+assert_denied "systemctl は拒否" "systemctl stop nginx"
+assert_denied "shutdown は拒否" "shutdown -h now"
+assert_denied "reboot は拒否" "reboot"
+
+echo ""
+
+# --- インフラ系以外は制限しない ---
+bold "--- インフラ系以外は許可 ---"
+
+assert_allowed "rm -rf の絶対パス指定は許可" "rm -rf /tmp/mytest"
+assert_allowed "sudo は許可" "sudo apt install vim"
+assert_allowed "chmod 777 は許可" "chmod 777 file"
+assert_allowed "git config --global は許可" "git config --global user.name x"
+assert_allowed "ssh は許可" "ssh user@host"
+assert_allowed "rsync は許可" "rsync -a src/ dst/"
+assert_allowed "export TOKEN は許可" "export MY_TOKEN=value"
 
 echo ""
 
 # --- コマンド分割テスト ---
 bold "--- 複合コマンドのチェック ---"
 
-assert_denied "セミコロン区切りの危険なコマンドを検出" "echo hello; sudo rm -rf /tmp"
-assert_denied "&& 区切りの危険なコマンドを検出" "ls -la && sudo apt update"
-assert_denied "|| 区切りの危険なコマンドを検出" "test -f file || sudo reboot"
-assert_denied "パイプ区切りの危険なコマンドを検出" "echo hello | sudo tee /tmp/hello"
-assert_denied "コマンド置換内の危険なコマンドを検出" "echo \$(sudo whoami)"
-assert_denied "バッククォート内の危険なコマンドを検出" "echo \`sudo whoami\`"
+assert_denied "セミコロン区切りの危険なコマンドを検出" "echo hello; reboot"
+assert_denied "&& 区切りの危険なコマンドを検出" "ls -la && systemctl restart nginx"
+assert_denied "|| 区切りの危険なコマンドを検出" "test -f file || shutdown -h now"
+assert_denied "パイプ区切りの危険なコマンドを検出" "echo y | docker system prune"
+assert_denied "コマンド置換内の危険なコマンドを検出" "echo \$(terraform destroy)"
+assert_denied "バッククォート内の危険なコマンドを検出" "echo \`reboot\`"
 
 echo ""
 
@@ -141,8 +150,8 @@ bold "--- 境界値テスト ---"
 
 assert_allowed "空のコマンドは許可" ""
 assert_allowed "スペースのみは許可" "   "
-assert_denied "rm -rf /path はワイルドカードで拒否" "rm -rf /tmp/mytest"
-assert_allowed "カレントディレクトリのrm -rfは許可" "rm -rf ./node_modules"
+assert_allowed "terraform plan は許可" "terraform plan"
+assert_allowed "docker system df は許可" "docker system df"
 assert_allowed "安全なパイプラインは許可" "echo hello | grep hello"
 
 echo ""
@@ -150,9 +159,9 @@ echo ""
 # --- ツール名フィルタリングテスト ---
 bold "--- ツール名フィルタリング ---"
 
-assert_skipped "Readツールはスキップ" "rm -rf /" "Read"
-assert_skipped "Writeツールはスキップ" "sudo rm -rf /" "Write"
-assert_skipped "Editツールはスキップ" "chmod 777 file" "Edit"
+assert_skipped "Readツールはスキップ" "reboot" "Read"
+assert_skipped "Writeツールはスキップ" "shutdown -h now" "Write"
+assert_skipped "Editツールはスキップ" "systemctl stop nginx" "Edit"
 
 echo ""
 

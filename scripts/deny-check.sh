@@ -29,7 +29,10 @@ matches_deny_pattern() {
   cmd=$(trim_command "$1")
 
   local converted_pattern="${pattern//:/ }"
-  [[ "$cmd" == $pattern ]] || [[ "$cmd" == $converted_pattern ]]
+  [[ "$cmd" == $pattern ]] || [[ "$cmd" == $converted_pattern ]] && return 0
+
+  # "cmd:*" は引数なしの "cmd" 単体にも一致させる（Claude Code の権限ルールと同じ挙動）
+  [[ "$pattern" == *":*" ]] && [[ "$cmd" == "${pattern%:\*}" ]]
 }
 
 check_command_part() {
