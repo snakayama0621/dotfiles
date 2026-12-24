@@ -202,19 +202,6 @@ function yy() {
 }
 
 # ------------------------------
-# iTerm2
-# ------------------------------
-iterm2_print_user_vars() {
-  iterm2_set_user_var test $(badge)
-}
-
-# バッジ表示
-function badge() {
-  printf "\e]1337;SetBadgeFormat=%s\a"\
-  $(echo -n "$1" | base64)
-}
-
-# ------------------------------
 # SSH（fzfでサーバー選択）
 # ------------------------------
 function ssh_local() {
@@ -237,7 +224,6 @@ function ssh_local() {
     return
   fi
 
-  badge "$server"
   ssh "$server"
 }
 
@@ -418,13 +404,6 @@ create_gitignore() {
 bindkey '^R' fzf-history-selection
 bindkey '^E' fzf-cdr
 bindkey '^X' fzf-src
-
-# ============================================================================
-# 外部ツール連携
-# ============================================================================
-
-# iTerm2 Shell Integration
-test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
 
 # CodeWhisperer post block. Keep at the bottom of this file.
 [[ -f "${HOME}/Library/Application Support/codewhisperer/shell/zshrc.post.zsh" ]] && builtin source "${HOME}/Library/Application Support/codewhisperer/shell/zshrc.post.zsh"

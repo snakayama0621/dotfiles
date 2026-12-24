@@ -40,13 +40,7 @@ fi
 exit 0
 STUB
 
-  cat > "$stub_bin/sketchybar" <<'STUB'
-#!/bin/bash
-printf 'sketchybar %s\n' "$*" >> "$TEST_COMMAND_LOG"
-exit 0
-STUB
-
-  chmod +x "$stub_bin/brew" "$stub_bin/npm" "$stub_bin/sketchybar"
+  chmod +x "$stub_bin/brew" "$stub_bin/npm"
 }
 
 bold "=== setup.sh テスト ==="
@@ -66,8 +60,6 @@ dry_output=$(HOME="$dry_home" PATH="$dry_stub:/usr/bin:/bin" TEST_COMMAND_LOG="$
 dry_status=$?
 
 assert_eq "setup.sh -d は成功する" "0" "$dry_status"
-assert_contains "dry-run はフォントディレクトリ作成予定を表示する" "$dry_output" "Would ensure font directory exists"
-assert_not_exists "dry-run はフォントディレクトリを作らない" "$dry_home/Library"
 assert_not_exists "dry-run は Codex 生成物を書き込まない" "$dry_fixture/.codex/user-config.toml"
 assert_file_contains "Homebrew バージョン確認を実行する" "$dry_log" "brew --version"
 assert_not_contains "dry-run は brew bundle を実行しない" "$(cat "$dry_log")" "brew bundle"

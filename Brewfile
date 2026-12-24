@@ -19,11 +19,8 @@ tap "sanemat/font"
 
 # シェル・ターミナル
 brew "sheldon"            # Zshプラグインマネージャー
-brew "lua"                # Lua（sketchybar用）
-brew "switchaudio-osx"    # オーディオ切替（sketchybar用）
-brew "nowplaying-cli"     # メディア情報取得（sketchybar用）
+brew "lua"                # Lua（テストの構文チェックでluacを使用）
 brew "starship"           # プロンプトカスタマイズ
-brew "tmux"               # ターミナルマルチプレクサ
 brew "herdr"              # AIエージェント向けターミナルマルチプレクサ
 brew "zoxide"             # スマートcd
 brew "im-select"          # IME切り替えツール（Neovim用）
@@ -35,7 +32,6 @@ brew "ripgrep"            # grepの代替
 brew "fzf"                # ファジー検索
 brew "bat"                # catの代替（シンタックスハイライト付き）
 brew "glow"               # Markdownレンダラー
-brew "exa"                # lsの代替
 brew "tree"               # ディレクトリツリー表示
 
 # yazi依存パッケージ（プレビュー機能用）
@@ -54,7 +50,6 @@ brew "ghq"                # リポジトリ管理
 brew "git-delta"          # diff/blame出力の美化
 brew "git-secrets"        # シークレットスキャン
 brew "lazygit"            # Git TUI
-brew "tig"                # Git TUI（詳細表示）
 
 # 開発言語・ランタイム
 brew "deno"               # JavaScript/TypeScriptランタイム
@@ -80,8 +75,6 @@ brew "tfenv"              # Terraformバージョン管理
 # システムモニタリング
 brew "btop"               # リソースモニタ
 brew "htop"               # プロセスビューア
-brew "procs"              # psの代替
-brew "neofetch"           # システム情報表示
 
 # ネットワーク
 brew "wget"               # ダウンローダー
@@ -91,12 +84,9 @@ brew "nmap"               # ネットワークスキャナ
 brew "jq"                 # JSON処理
 brew "coreutils"          # GNU Core Utilities
 brew "gawk"               # GNU awk
-brew "peco"               # インタラクティブフィルタ
-brew "pastel"             # カラー操作ツール
 brew "mas"                # Mac App Store CLI
 brew "act"                # GitHub Actions ローカル実行
 brew "topgrade"           # 一括アップグレード
-brew "chezmoi"            # Dotfile管理
 brew "gibo"               # gitignoreボイラープレート生成
 
 # AI/LLM
@@ -123,8 +113,6 @@ brew "mysql"              # データベース
 # ============================================================================
 
 # ターミナル
-cask "iterm2"             # ターミナルエミュレータ
-cask "warp"               # モダンターミナル
 cask "wezterm"            # GPU加速ターミナル
 cask "ghostty"            # GPU加速ターミナル(Zig製)
 
@@ -143,20 +131,12 @@ cask "karabiner-elements" # キーボードカスタマイズ
 cask "jordanbaird-ice"    # メニューバー管理
 cask "xquartz"            # X11
 
-# ウィンドウマネージャー・ステータスバー
-cask "nikitabobko/tap/aerospace"  # タイルウィンドウマネージャー
-brew "FelixKratz/formulae/borders" # ウィンドウボーダー
-brew "FelixKratz/formulae/sketchybar" # ステータスバー
-
 # AI
 cask "kiro-cli"           # AI CLI
 
 # フォント
 cask "font-hack-nerd-font"          # Nerd Font (Hack)
 cask "font-symbols-only-nerd-font"  # Nerd Font (Symbols Only)
-cask "sf-symbols"                   # Appleシンボルフォント（sketchybar用）
-cask "font-sf-mono"                 # 数字表示用フォント（sketchybar用）
-cask "font-sf-pro"                  # テキスト表示用フォント（sketchybar用）
 
 
 # ============================================================================

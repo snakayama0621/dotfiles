@@ -16,7 +16,6 @@
 | `.zshrc` | Zsh設定 | `~/.zshrc` | - |
 | `.gitconfig` | Git設定（delta含む。ユーザー情報は除く） | `~/.gitconfig` | - |
 | `.gitconfig.local.example` | Git ローカル設定テンプレート（ユーザー情報） | `~/.gitconfig.local` | セットアップ時に自動生成 |
-| `.tmux.conf` | Tmux設定 | `~/.tmux.conf` | - |
 | `starship.toml` | Starshipプロンプト設定 | `~/.config/starship.toml` | - |
 | `nvim/` | Neovim設定 | `~/.config/nvim` | [README](nvim/README.md) |
 | `wezterm/` | WezTerm設定 | `~/.config/wezterm` | [README](wezterm/README.md) |
@@ -24,11 +23,7 @@
 | `yazi/` | Yaziファイルマネージャー設定 | `~/.config/yazi` | [README](yazi/README.md) |
 | `sheldon/` | Sheldonプラグイン設定 | `~/.config/sheldon` | [README](sheldon/README.md) |
 | `lazygit/` | Lazygit設定 | `~/.config/lazygit` | [README](lazygit/README.md) |
-| `aerospace/` | Aerospaceウィンドウマネージャー設定 | `~/.config/aerospace` | [README](aerospace/README.md) |
-| `borders/` | Bordersウィンドウボーダー設定 | `~/.config/borders` | [README](borders/README.md) |
-| `sketchybar/` | Sketchybarステータスバー設定 | `~/.config/sketchybar` | [README](sketchybar/README.md) |
 | `htop/` | htopプロセスビューア設定 | `~/.config/htop` | - |
-| `neofetch/` | Neofetchシステム情報表示設定 | `~/.config/neofetch` | - |
 | `herdr/config.toml` | herdrキーバインド設定 | `~/.config/herdr/config.toml` | ログ・ソケットと同居するためファイル単位でリンク |
 | `.claude/` | Claude Code設定（権限・フック・スクリプト） | `~/.claude/` | `hooks/herdr-agent-state.sh` は herdr が生成・更新するため直接編集しない |
 | `.codex/` | Codex設定（MCP・指示ファイル） | `~/.codex/` | `~/.codex/config.toml` は生成された `.codex/user-config.toml` へのシンボリックリンクで管理 |
@@ -84,7 +79,6 @@ cd ~/dotfiles
 2. npmグローバルパッケージをインストール（czg等）
 3. Codex のマシン固有設定を生成
 4. シンボリックリンクを作成
-5. sketchybarをセットアップ
 
 ### オプション
 

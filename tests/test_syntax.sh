@@ -62,7 +62,7 @@ fi
 while IFS= read -r lua_file; do
   luac -p "$lua_file"
   assert_eq "Lua 構文: ${lua_file#$REPO_DIR/}" "0" "$?"
-done < <(find "$REPO_DIR/nvim" "$REPO_DIR/sketchybar" -name '*.lua' -type f | sort)
+done < <(find "$REPO_DIR/nvim" -name '*.lua' -type f | sort)
 
 echo ""
 bold "--- Yazi ---"

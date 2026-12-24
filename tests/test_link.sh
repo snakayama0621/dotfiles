@@ -48,7 +48,7 @@ printf 'existing git local\n' > "$link_home/.gitconfig.local"
 printf 'local_setting = true\n' > "$link_fixture/.codex/user-config.local.toml"
 printf 'old zshrc\n' > "$link_home/.zshrc"
 printf 'wrong target\n' > "$wrong_target"
-ln -s "$wrong_target" "$link_home/.tmux.conf"
+ln -s "$wrong_target" "$link_home/.gitconfig"
 
 link_output=$(HOME="$link_home" "$link_fixture/link.sh" 2>&1)
 link_status=$?
@@ -56,7 +56,7 @@ link_status=$?
 assert_eq "link.sh は成功する" "0" "$link_status"
 assert_contains "既存ファイルのバックアップを通知する" "$link_output" "Backed up:"
 assert_symlink_target ".zshrc をリポジトリへリンクする" "$link_home/.zshrc" "$link_fixture/.zshrc"
-assert_symlink_target "誤った .tmux.conf symlink を張り替える" "$link_home/.tmux.conf" "$link_fixture/.tmux.conf"
+assert_symlink_target "誤った .gitconfig symlink を張り替える" "$link_home/.gitconfig" "$link_fixture/.gitconfig"
 assert_symlink_target "Codex config を生成物へリンクする" "$link_home/.codex/config.toml" "$link_fixture/.codex/user-config.toml"
 assert_symlink_target "Claude hooks をリンクする" "$link_home/.claude/hooks" "$link_fixture/.claude/hooks"
 assert_symlink_target "herdr config をファイル単位でリンクする" "$link_home/.config/herdr/config.toml" "$link_fixture/herdr/config.toml"

@@ -159,7 +159,6 @@ make_dotfiles_fixture() {
   printf 'fixture: herdr\n' > "$fixture/herdr/config.toml"
 
   for file in \
-    .tmux.conf \
     .zshrc \
     .gitconfig \
     starship.toml \
@@ -173,11 +172,7 @@ make_dotfiles_fixture() {
     nvim \
     sheldon \
     yazi \
-    aerospace \
-    borders \
-    sketchybar \
     htop \
-    neofetch \
     lazygit
   do
     mkdir -p "$fixture/$dir"
